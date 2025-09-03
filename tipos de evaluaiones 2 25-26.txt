@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Evaluación | Por Carlos Hernández Pérez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #3D4451;
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #4A5568;
+            border-bottom-color: #A0AEC0;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            opacity: 0.7;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .card.active {
+            opacity: 1;
+            transform: translateY(-5px) scale(1.03);
+            border-color: #6366F1;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .detail-card {
+            transition: opacity 0.5s ease;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: La aplicación está organizada en dos secciones temáticas principales que coinciden con las categorías del informe: "Por Propósito y Momento" y "Por Quién Evalúa". Se utiliza una barra de navegación superior para un acceso rápido y claro a cada sección. Dentro de cada sección, los diferentes tipos de evaluación se presentan como tarjetas interactivas. Al hacer clic en una tarjeta, esta se destaca visualmente y muestra su información detallada en un área designada. Esta estructura fue elegida para transformar un texto estático en una experiencia de exploración enfocada, permitiendo al usuario concentrarse en un concepto a la vez mientras mantiene el contexto de las otras opciones, lo que facilita la comparación y el aprendizaje. -->
+    <!-- Visualization & Content Choices: Dado que el informe es completamente cualitativo, no se utilizan gráficos. En su lugar, la información se presenta a través de componentes de UI interactivos. Report Info: Tipos de evaluación -> Goal: Organizar y Comparar -> Presentation Method: Tarjetas interactivas en un diseño de cuadrícula con un panel de detalles. -> Interaction: El clic del usuario en una tarjeta actualiza dinámicamente el panel de detalles con la información correspondiente (cuándo, para qué, propósito, ejemplos), y resalta la tarjeta seleccionada. -> Justification: Este método fomenta el compromiso del usuario y hace que la información sea más digerible y fácil de navegar que un texto largo. -> Library/Method: Vanilla JavaScript para la interactividad, Tailwind CSS para el diseño. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-10 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <h1 class="text-xl md:text-2xl font-bold text-gray-800">Tipos de Evaluación</h1>
+                <p class="text-sm text-gray-500">Por Profesor Carlos Hernández Pérez</p>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#por-proposito" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Por Propósito y Momento</a>
+                <a href="#por-evaluador" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Por Quién Evalúa</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 md:py-12">
+        
+        <section id="por-proposito" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Evaluación según el Propósito y el Momento</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-10">
+                Esta sección explora cómo se clasifican las evaluaciones según su objetivo principal y el momento en que se aplican dentro del proceso de enseñanza-aprendizaje. Haz clic en cada tarjeta para descubrir sus características.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="card bg-white rounded-xl shadow-md p-6 border-2 border-transparent cursor-pointer" data-type="diagnostica" data-section="proposito">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center"><span class="text-2xl mr-3">🧐</span>Diagnóstica</h3>
+                    <p class="text-gray-600 text-sm">Se realiza al inicio para conocer los saberes previos de los estudiantes.</p>
+                </div>
+                <div class="card bg-white rounded-xl shadow-md p-6 border-2 border-transparent cursor-pointer" data-type="formativa" data-section="proposito">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center"><span class="text-2xl mr-3">🛠️</span>Formativa</h3>
+                    <p class="text-gray-600 text-sm">Se lleva a cabo durante el proceso para monitorear el progreso.</p>
+                </div>
+                <div class="card bg-white rounded-xl shadow-md p-6 border-2 border-transparent cursor-pointer" data-type="sumativa" data-section="proposito">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center"><span class="text-2xl mr-3">📊</span>Sumativa</h3>
+                    <p class="text-gray-600 text-sm">Se realiza al final de un periodo para medir el nivel de logro.</p>
+                </div>
+            </div>
+
+            <div id="detail-proposito" class="detail-card min-h-[250px] bg-white rounded-xl shadow-lg p-8 opacity-0">
+                <p class="text-gray-500 text-center">Selecciona un tipo de evaluación para ver sus detalles.</p>
+            </div>
+        </section>
+
+        <hr class="border-gray-200 my-16">
+
+        <section id="por-evaluador" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Evaluación según Quién Evalúa</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-10">
+                Aquí se detallan los tipos de evaluación basados en el rol que desempeñan los participantes (docentes y alumnos) en el proceso. Interactúa con las tarjetas para conocer más.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="card bg-white rounded-xl shadow-md p-6 border-2 border-transparent cursor-pointer" data-type="heteroevaluacion" data-section="evaluador">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center"><span class="text-2xl mr-3">🧑‍🏫</span>Heteroevaluación</h3>
+                    <p class="text-gray-600 text-sm">Es la evaluación más tradicional, en la que el docente evalúa al alumno.</p>
+                </div>
+                <div class="card bg-white rounded-xl shadow-md p-6 border-2 border-transparent cursor-pointer" data-type="autoevaluacion" data-section="evaluador">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center"><span class="text-2xl mr-3">🙋‍♂️</span>Autoevaluación</h3>
+                    <p class="text-gray-600 text-sm">Es cuando el alumno reflexiona y valora su propio proceso de aprendizaje.</p>
+                </div>
+                <div class="card bg-white rounded-xl shadow-md p-6 border-2 border-transparent cursor-pointer" data-type="coevaluacion" data-section="evaluador">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center"><span class="text-2xl mr-3">🤝</span>Coevaluación</h3>
+                    <p class="text-gray-600 text-sm">Ocurre cuando los alumnos se evalúan mutuamente, fomentando la colaboración.</p>
+                </div>
+            </div>
+            
+            <div id="detail-evaluador" class="detail-card min-h-[250px] bg-white rounded-xl shadow-lg p-8 opacity-0">
+                <p class="text-gray-500 text-center">Selecciona un tipo de evaluación para ver sus detalles.</p>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="text-center py-6 mt-12 border-t border-gray-200">
+        <p class="text-gray-500">Diseño interactivo basado en el contenido del Profesor Carlos Hernández Pérez.</p>
+    </footer>
+
+    <script>
+        const evaluationData = {
+            proposito: {
+                diagnostica: {
+                    title: "🧐 Evaluación Diagnóstica",
+                    content: `
+                        <p class="mb-4">Se realiza al inicio de un ciclo escolar o de una unidad didáctica para conocer los saberes previos de los estudiantes, sus habilidades y sus áreas de oportunidad.</p>
+                        <ul class="space-y-3">
+                            <li><strong class="font-semibold text-gray-700">¿Cuándo?</strong> Al inicio del ciclo o unidad.</li>
+                            <li><strong class="font-semibold text-gray-700">Propósito:</strong> Su objetivo no es asignar una calificación, sino obtener información que le permita al docente planificar la enseñanza de forma más efectiva, ajustándola a las necesidades de su grupo.</li>
+                        </ul>
+                    `
+                },
+                formativa: {
+                    title: "🛠️ Evaluación Formativa",
+                    content: `
+                        <p class="mb-4">Se lleva a cabo durante todo el proceso de aprendizaje, de manera continua. Su finalidad principal es monitorear el progreso de los estudiantes y proporcionar retroalimentación oportuna tanto a ellos como al docente.</p>
+                        <ul class="space-y-3">
+                            <li><strong class="font-semibold text-gray-700">¿Cuándo?</strong> Durante todo el proceso de aprendizaje.</li>
+                            <li><strong class="font-semibold text-gray-700">Propósito:</strong> Ayuda a identificar dificultades en tiempo real para hacer ajustes en la metodología de enseñanza y en las estrategias de aprendizaje.</li>
+                            <li><strong class="font-semibold text-gray-700">Ejemplos:</strong> Rúbricas, listas de cotejo, observación en clase, diarios de clase y preguntas orales.</li>
+                        </ul>
+                    `
+                },
+                sumativa: {
+                    title: "📊 Evaluación Sumativa",
+                    content: `
+                        <p class="mb-4">Se realiza al final de un periodo de instrucción (bimestre, semestre, curso) para medir el nivel de logro de los objetivos de aprendizaje.</p>
+                        <ul class="space-y-3">
+                            <li><strong class="font-semibold text-gray-700">¿Cuándo?</strong> Al final de un periodo de instrucción.</li>
+                            <li><strong class="font-semibold text-gray-700">Propósito:</strong> Su propósito es certificar el conocimiento adquirido y asignar una calificación. Suele ser más formal y estructurada.</li>
+                            <li><strong class="font-semibold text-gray-700">Ejemplos:</strong> Exámenes finales, proyectos finales, presentaciones orales y portafolios de evidencias.</li>
+                        </ul>
+                    `
+                }
+            },
+            evaluador: {
+                heteroevaluacion: {
+                    title: "🧑‍🏫 Heteroevaluación",
+                    content: `
+                        <p class="mb-4">Es la evaluación más tradicional, en la que el docente evalúa al alumno. Es un proceso fundamental para el seguimiento del aprendizaje y la asignación de calificaciones.</p>
+                         <ul class="space-y-3">
+                            <li><strong class="font-semibold text-gray-700">¿Quién?</strong> El docente evalúa al alumno.</li>
+                            <li><strong class="font-semibold text-gray-700">Propósito:</strong> Seguimiento del aprendizaje y asignación de calificaciones.</li>
+                        </ul>
+                    `
+                },
+                autoevaluacion: {
+                    title: "🙋‍♂️ Autoevaluación",
+                    content: `
+                        <p class="mb-4">Es cuando el alumno se evalúa a sí mismo. Le ayuda a desarrollar la metacognición, es decir, la capacidad de reflexionar sobre su propio proceso de aprendizaje. Fomenta la responsabilidad, la autonomía y la autocrítica.</p>
+                         <ul class="space-y-3">
+                            <li><strong class="font-semibold text-gray-700">¿Quién?</strong> El alumno se evalúa a sí mismo.</li>
+                            <li><strong class="font-semibold text-gray-700">Ejemplos:</strong> Se puede realizar a través de diarios de aprendizaje o cuestionarios de reflexión.</li>
+                        </ul>
+                    `
+                },
+                coevaluacion: {
+                    title: "🤝 Coevaluación",
+                    content: `
+                        <p class="mb-4">Ocurre cuando los alumnos se evalúan mutuamente. Se utiliza en trabajos colaborativos para que los estudiantes ofrezcan retroalimentación constructiva a sus compañeros. Promueve la colaboración, el pensamiento crítico y el aprendizaje entre pares.</p>
+                         <ul class="space-y-3">
+                            <li><strong class="font-semibold text-gray-700">¿Quién?</strong> Los alumnos se evalúan mutuamente.</li>
+                            <li><strong class="font-semibold text-gray-700">Propósito:</strong> Fomentar la colaboración y el pensamiento crítico.</li>
+                        </ul>
+                    `
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+            const detailProposito = document.getElementById('detail-proposito');
+            const detailEvaluador = document.getElementById('detail-evaluador');
+            
+            const detailContainers = {
+                proposito: detailProposito,
+                evaluador: detailEvaluador
+            };
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const type = card.dataset.type;
+                    const section = card.dataset.section;
+
+                    document.querySelectorAll(`.card[data-section="${section}"]`).forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    
+                    const data = evaluationData[section][type];
+                    const detailContainer = detailContainers[section];
+                    
+                    detailContainer.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        detailContainer.innerHTML = `
+                            <div class="fade-in">
+                                <h3 class="text-2xl font-bold mb-4 text-gray-800">${data.title}</h3>
+                                <div class="text-gray-600 leading-relaxed">${data.content}</div>
+                            </div>
+                        `;
+                        detailContainer.style.opacity = '1';
+                    }, 150);
+                });
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            navLinks.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
